@@ -1,0 +1,9 @@
+{
+  "name": "Syllabus Scavenger Hunt Pilot",
+  "short_name": "Syllabus Hunt",
+  "description": "A browser-local faculty evaluation pilot.",
+  "start_url": "./#/",
+  "display": "browser",
+  "background_color": "#f8fafc",
+  "theme_color": "#172554"
+}
