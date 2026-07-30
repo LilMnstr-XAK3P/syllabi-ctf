@@ -32,17 +32,40 @@ export function EvaluatorFrame({ children }: { children: React.ReactNode }) {
 export function WorkspaceRoute() {
   const { envelope, updateWorkspace } = usePilot();
   if (!envelope) return <Navigate to="/examples" replace />;
-  const course = envelope.workspace.course;
-  const update = (field: keyof typeof course, value: string) =>
+  return (
+    <WorkspaceEditor
+      key={envelope.fixtureId}
+      initialCourse={envelope.workspace.course}
+      marker={envelope.workspace.marker}
+      updateWorkspace={updateWorkspace}
+    />
+  );
+}
+
+function WorkspaceEditor({
+  initialCourse,
+  marker,
+  updateWorkspace,
+}: {
+  initialCourse: PilotWorkspace["course"];
+  marker: PilotWorkspace["marker"];
+  updateWorkspace: (
+    change: (workspace: PilotWorkspace) => void,
+  ) => Promise<void>;
+}) {
+  const [course, setCourse] = useState(() => structuredClone(initialCourse));
+  const update = (field: keyof typeof course, value: string) => {
+    const limited = value.slice(0, 120);
+    setCourse((current) => ({ ...current, [field]: limited }));
     void updateWorkspace((workspace) => {
-      (workspace.course as unknown as Record<string, string>)[field] =
-        normalizeText(value, 120);
+      (workspace.course as unknown as Record<string, string>)[field] = limited;
     }).catch(() => undefined);
+  };
   return (
     <EvaluatorFrame>
       <RouteHeading>Course and activity setup</RouteHeading>
       <Notice tone="warning">{PILOT_NOTICE}</Notice>
-      <p className="fixture-marker">{envelope.workspace.marker}</p>
+      <p className="fixture-marker">{marker}</p>
       <form className="form-grid" onSubmit={(event) => event.preventDefault()}>
         {(
           [
@@ -88,21 +111,47 @@ export function SourcesRoute() {
   const { envelope, updateWorkspace } = usePilot();
   if (!envelope) return <Navigate to="/examples" replace />;
   return (
+    <SourcesEditor
+      key={envelope.fixtureId}
+      workspace={envelope.workspace}
+      updateWorkspace={updateWorkspace}
+    />
+  );
+}
+
+function SourcesEditor({
+  workspace,
+  updateWorkspace,
+}: {
+  workspace: PilotWorkspace;
+  updateWorkspace: (
+    change: (workspace: PilotWorkspace) => void,
+  ) => Promise<void>;
+}) {
+  const [excerpts, setExcerpts] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      workspace.sources.map((source) => [source.id, source.excerpt]),
+    ),
+  );
+  return (
     <EvaluatorFrame>
-      <RouteHeading>Review fictional source excerpts</RouteHeading>
+      <RouteHeading>Review source excerpts</RouteHeading>
       <p>
-        Edit only the supplied fictional demonstration excerpts. Changes stay in
-        this browser profile.
+        Edit only the supplied demonstration excerpts. Changes stay in this
+        browser profile.
       </p>
       {!featureConfig.allowLocalSyllabusPaste && (
         <Notice>Local syllabus paste is not included in this release.</Notice>
       )}
       <div className="stack">
-        {envelope.workspace.sources.map((source) => (
+        {workspace.sources.map((source) => (
           <section className="card" key={source.id}>
             <h2>{source.label}</h2>
             <p className="meta">
-              {source.category.replace("-", " ")} · fictional fixture
+              {source.category.replace("-", " ")} ·{" "}
+              {source.origin === "fictional_fixture"
+                ? "fictional fixture"
+                : "owner-authorized syllabus"}
             </p>
             <Field
               id={`source-${source.id}`}
@@ -112,9 +161,13 @@ export function SourcesRoute() {
                 id={`source-${source.id}`}
                 maxLength={1200}
                 rows={4}
-                value={source.excerpt}
+                value={excerpts[source.id] ?? ""}
                 onChange={(event) => {
                   const excerpt = event.currentTarget.value.slice(0, 1200);
+                  setExcerpts((current) => ({
+                    ...current,
+                    [source.id]: excerpt,
+                  }));
                   void updateWorkspace((workspace) => {
                     workspace.sources.find(
                       (item) => item.id === source.id,
@@ -136,7 +189,7 @@ export function SourcesRoute() {
                   }).catch(() => undefined);
                 }}
               />
-              I reviewed this fictional excerpt
+              I reviewed this source excerpt
             </label>
           </section>
         ))}

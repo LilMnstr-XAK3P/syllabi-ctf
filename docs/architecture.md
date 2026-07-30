@@ -89,7 +89,7 @@ Use IndexedDB behind a small storage interface rather than exposing storage
 calls throughout the UI. Persist only:
 
 - a schema/version marker;
-- a fictional-source working draft and safe customizations;
+- a fictional or owner-authorized-source working draft and safe customizations;
 - a frozen local preview snapshot;
 - the current same-browser demonstration attempt and result;
 - accessibility/display preferences that are necessary to restore the
@@ -99,10 +99,11 @@ The interface must provide a visible **Clear pilot data** action. It must state
 that data belongs to the current browser profile, can be altered or lost, may
 be visible to another profile user, and does not synchronize.
 
-Optional pasted syllabus content is a pending product-owner decision. Until it
-is approved, the pilot model and UI use fictional source data only. Import and
-export are also absent until their schemas, validation, and privacy review are
-approved.
+Optional pasted syllabus content remains a pending product-owner decision. The
+pilot model may use fictional sources and minimized excerpts from syllabi whose
+publication the product owner explicitly authorized. Those curated excerpts
+are public static assets; the source PDFs are not bundled. Import and export
+remain absent until their schemas, validation, and privacy review are approved.
 
 ### 3.4 Pilot network policy
 

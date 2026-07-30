@@ -3,10 +3,11 @@
 ## Current repository state
 
 The repository contains a registration-free, browser-only pilot designed for
-GitHub Pages. It supports fictional fixture selection, local evaluator
-customization, readiness checks, a frozen student preview, challenge play,
-hints, browser-local progress, results, and printing. The authenticated
-full-stack application is deferred until approved hosting is available.
+GitHub Pages. It supports fictional and owner-authorized example selection,
+local evaluator customization, readiness checks, a frozen student preview,
+challenge play, hints, browser-local progress, results, and printing. The
+authenticated full-stack application is deferred until approved hosting is
+available.
 
 ## GitHub Pages pilot limitations
 
@@ -22,8 +23,12 @@ full-stack application is deferred until approved hosting is available.
 - The pilot cannot securely publish private activities, issue trusted access
   codes, isolate instructor tenants, provide a public leaderboard, or verify
   completion reports.
-- The pilot must use fictional data by default. Whether faculty may paste
-  browser-local syllabus text remains a product-owner decision.
+- Fictional examples remain available. Four public examples also contain
+  minimized excerpts from product-owner-authorized Spring 2026 syllabi. The
+  source PDFs are not published, and unnecessary instructor contact details
+  are excluded.
+- Whether faculty may paste browser-local syllabus text remains a separate
+  product-owner decision.
 - Personal-information phrase detection is a defensive authoring guardrail, not
   comprehensive data-loss prevention. The pilot prohibition on entering
   student or confidential information remains authoritative.

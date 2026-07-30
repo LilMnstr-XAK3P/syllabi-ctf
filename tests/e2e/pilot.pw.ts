@@ -68,7 +68,7 @@ test("complete evaluator-to-result flow is local, accessible, and printable", as
   );
   await expectNoSeriousAxeViolations(page);
 
-  await page.getByRole("link", { name: "Choose a fictional example" }).click();
+  await page.getByRole("link", { name: "Choose an example" }).click();
   await page.getByRole("button", { name: "Use Digital Research 101" }).click();
   await waitForLocalSave(page);
   await expect(
@@ -179,6 +179,41 @@ test("privacy, limitations, validation error, and night theme pass axe", async (
   await nightTheme.click();
   await expect(nightTheme).toBeChecked();
   await waitForLocalSave(page);
+  await expectNoSeriousAxeViolations(page);
+});
+
+test("owner-authorized example loads and course fields preserve typed spaces", async ({
+  page,
+}) => {
+  await page.goto("./#/examples");
+  const actualCard = page
+    .locator(".card")
+    .filter({ hasText: "CSEC 281 - Ethical Hacking Essentials" });
+  await expect(actualCard).toContainText("OWNER-AUTHORIZED SYLLABUS EXCERPTS");
+  await actualCard
+    .getByRole("button", {
+      name: "Use CSEC 281 - Ethical Hacking Essentials",
+    })
+    .click();
+  await waitForLocalSave(page);
+
+  const activityTitle = page.getByLabel("Activity title");
+  await activityTitle.fill("");
+  await activityTitle.pressSequentially("Ethical Hacking Quest");
+  await waitForLocalSave(page);
+  await expect(activityTitle).toHaveValue("Ethical Hacking Quest");
+
+  await page.getByRole("link", { name: "Review sources" }).click();
+  await expect(
+    page.getByText(/owner-authorized syllabus/, { exact: false }).first(),
+  ).toBeVisible();
+  const sourceExcerpt = page.getByLabel(
+    "Excerpt: Course identity and meeting pattern",
+  );
+  await sourceExcerpt.fill("");
+  await sourceExcerpt.pressSequentially("Owner authorized source excerpt");
+  await waitForLocalSave(page);
+  await expect(sourceExcerpt).toHaveValue("Owner authorized source excerpt");
   await expectNoSeriousAxeViolations(page);
 });
 

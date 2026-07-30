@@ -3,10 +3,11 @@
 ## Immediate pilot goal
 
 Deliver a registration-free, accessible, mobile-first demonstration through
-GitHub Pages. A faculty evaluator can customize a browser-local fictional
-activity, preview it, and play it as a student. The pilot uses real interface
-behavior, validation, scoring, feedback, recovery, and local persistence, but
-does not pretend to provide server security or authoritative verification.
+GitHub Pages. A faculty evaluator can customize a browser-local fictional or
+owner-authorized example, preview it, and play it as a student. The pilot uses
+real interface behavior, validation, scoring, feedback, recovery, and local
+persistence, but does not pretend to provide server security or authoritative
+verification.
 
 The pilot is a working browser application, not a clickable mockup.
 
@@ -28,7 +29,8 @@ The pilot is a working browser application, not a clickable mockup.
 
 ### Faculty evaluator mode
 
-- Start from fictional course and syllabus examples.
+- Start from fictional examples or minimized, clearly marked excerpts from
+  product-owner-authorized syllabi.
 - Edit course, section, term, modality, game title, mission labels, and safe
   theme choices in the current browser.
 - Optionally paste local syllabus text only if the product owner approves that
@@ -64,8 +66,8 @@ The pilot is a working browser application, not a clickable mockup.
 - Responsive operation at 320px, tablet, and desktop widths.
 - WCAG 2.2 AA acceptance checks for the delivered workflow.
 - UDL-informed interaction and content patterns.
-- Browser-local storage with versioned fictional data and an accessible clear
-  control.
+- Browser-local storage with versioned demonstration data and an accessible
+  clear control.
 - Strict static-site security headers where GitHub Pages permits them, no inline
   unsafe rendering, validated import/export if provided, and no remote data
   collection.
@@ -98,7 +100,7 @@ omit it.
 
 1. **Foundation:** two-stage architecture, pilot safety boundary, design system,
    instructional model, game rules, and acceptance criteria.
-2. **Pilot workspace:** fictional course selection, local customization,
+2. **Pilot workspace:** demonstration course selection, local customization,
    challenge authoring, validation, and preview snapshot.
 3. **Student preview:** handle guidance, tutorial, mission flow, deterministic
    browser scoring, feedback, and same-browser resume.

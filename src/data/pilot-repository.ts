@@ -125,7 +125,9 @@ function isSource(value: unknown): boolean {
     isString(value.excerpt, MAX.longText) &&
     typeof value.reviewed === "boolean" &&
     typeof value.conflict === "boolean" &&
-    value.origin === "fictional_fixture"
+    ["fictional_fixture", "owner_authorized_syllabus"].includes(
+      String(value.origin),
+    )
   );
 }
 
@@ -202,7 +204,10 @@ function isWorkspace(value: unknown): boolean {
       "challenges",
       "acknowledgedLocalLimitations",
     ]) &&
-    value.marker === "FICTIONAL DEMONSTRATION DATA" &&
+    [
+      "FICTIONAL DEMONSTRATION DATA",
+      "OWNER-AUTHORIZED SYLLABUS EXCERPTS",
+    ].includes(String(value.marker)) &&
     value.fixtureSchemaVersion === 1 &&
     isCourse(value.course) &&
     Array.isArray(value.sources) &&

@@ -46,8 +46,9 @@ never accept a future schema version.
 
 - `PilotWorkspace`: draft course, section, term, modality, title, theme, zones,
   challenges, sources, and readiness acknowledgements.
-- `PilotSource`: fictional source label, excerpt, taxonomy category, and
-  location. A future optional `localPaste` source is not enabled until approved.
+- `PilotSource`: fictional or owner-authorized source label, minimized excerpt,
+  taxonomy category, provenance, and location. A future optional `localPaste`
+  source is not enabled until approved.
 - `PilotChallenge`: local ID, type, prompt, objective, source ID, accepted
   answer rules, choices, hints, points, attempt rules, feedback, required and
   active states, and accessible interaction metadata.

@@ -21,17 +21,22 @@ This document describes safeguards; it does not claim FERPA compliance.
 
 ### 2.1 Data used
 
-| Data                               | Source                         | Purpose                        | Location                        |
-| ---------------------------------- | ------------------------------ | ------------------------------ | ------------------------------- |
-| Fictional course/syllabus          | repository seed                | demonstrate authoring and play | static asset, memory, IndexedDB |
-| Local customizations               | evaluator                      | demonstrate faculty workflow   | memory and IndexedDB            |
-| Accepted answer rules              | fictional seed/evaluator       | local scoring demonstration    | browser only; not secret        |
-| Non-identifying handle             | evaluator/student-preview user | demonstrate privacy guidance   | browser only                    |
-| Responses, hints, progress, result | student-preview user           | demonstrate game behavior      | browser only                    |
-| Display preferences                | browser user                   | accessibility and continuity   | browser only                    |
+| Data                                | Source                         | Purpose                        | Location                        |
+| ----------------------------------- | ------------------------------ | ------------------------------ | ------------------------------- |
+| Fictional course/syllabus           | repository seed                | demonstrate authoring and play | static asset, memory, IndexedDB |
+| Minimized owner-authorized excerpts | repository seed                | evaluate real-source accuracy  | public static asset, memory, IndexedDB |
+| Local customizations                | evaluator                      | demonstrate faculty workflow   | memory and IndexedDB            |
+| Accepted answer rules               | demonstration seed/evaluator   | local scoring demonstration    | browser only; not secret        |
+| Non-identifying handle              | evaluator/student-preview user | demonstrate privacy guidance   | browser only                    |
+| Responses, hints, progress, result  | student-preview user           | demonstrate game behavior      | browser only                    |
+| Display preferences                 | browser user                   | accessibility and continuity   | browser only                    |
 
 Optional pasted syllabus text is not collected until the product owner approves
 DEC-P01. Import/export is also excluded until approved.
+
+The owner-authorized examples contain only selected course, modality, resource,
+grading, schedule, and support excerpts. The public bundle omits the source
+PDFs and unnecessary instructor email, phone, and office-location details.
 
 ### 2.2 Pilot flow
 
@@ -39,6 +44,7 @@ DEC-P01. Import/export is also excluded until approved.
 flowchart TD
     A["GitHub Pages static assets"] --> B["Browser memory"]
     F["Fictional seed"] --> B
+    O["Owner-authorized minimized excerpts"] --> B
     U["Evaluator input"] --> B
     B <--> I["IndexedDB in the same browser profile"]
     B --> D["Local print/download\nif implemented"]
@@ -63,8 +69,8 @@ Before customization, the pilot must explain:
 - no result is server verified or appropriate as authoritative LMS evidence.
 
 A persistent, accessible **Clear pilot data** control deletes all pilot records.
-The completion state reports success only after deletion is confirmed. The
-fictional seed can then be restored as a new clean workspace.
+The completion state reports success only after deletion is confirmed. A
+demonstration seed can then be restored as a new clean workspace.
 
 Do not market browser storage as encrypted, private, anonymous, or secure.
 Transport encryption protects static asset delivery; it does not protect local
@@ -78,7 +84,7 @@ guarantee duration. No server backup or recovery exists.
 
 Printable/downloaded files are outside application control once created. They
 must be clearly labeled as pilot demonstrations and should contain only
-fictional/minimized data.
+fictional or owner-authorized minimized data.
 
 ## 3. Future application inventory
 

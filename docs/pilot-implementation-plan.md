@@ -73,10 +73,10 @@ controls in the pilot.
 
 | Area                  | Included behavior                                                                                                                                                      | Explicitly omitted from the pilot                                                                            |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Entry                 | Pilot explanation; privacy/shared-browser warning; start with a fictional example; resume existing local workspace; clear local data                                   | Registration, `.edu` verification, sign-in, password reset, institution approval                             |
-| Fictional examples    | Choose from versioned, clearly fictional example courses representing at least asynchronous and in-person or hybrid modalities                                         | Real institution policies, real contact information, claims that samples are templates approved by a college |
+| Entry                 | Pilot explanation; privacy/shared-browser warning; start with a curated example; resume existing local workspace; clear local data                                      | Registration, `.edu` verification, sign-in, password reset, institution approval                             |
+| Curated examples      | Choose from versioned fictional examples or minimized, clearly marked owner-authorized syllabus excerpts representing several modalities                               | Unapproved syllabi, unnecessary contact information, claims that examples are institutionally approved       |
 | Course setup          | Edit local course title, course code, section, term, modality, activity title, and mission labels                                                                      | Multi-course account dashboard, institution branding, instructor profile                                     |
-| Syllabus source       | Review and edit fictional source excerpts; optionally paste local text only under §4                                                                                   | File upload, PDF/DOCX/HTML parsing, malware scanning, external extraction, AI generation                     |
+| Syllabus source       | Review and edit fictional or owner-authorized minimized excerpts; optionally paste local text only under §4                                                           | File upload, PDF/DOCX/HTML parsing, malware scanning, external extraction, AI generation                     |
 | Challenges            | Add, edit, duplicate, activate/deactivate, and delete flag/code, short-answer, multiple-choice, multiple-response, and policy-scenario challenges                      | Advanced challenge types, pools, random subsets, prerequisites, arbitrary HTML, custom executable behavior   |
 | Grounding             | Associate every active challenge with a local source excerpt, taxonomy category, objective, explanation, and citation label                                            | Claims of automated source verification or institutional policy validation                                   |
 | Challenge settings    | Accepted-answer variants, case rule, hints and disclosed costs, attempt limit, points, required/optional status, feedback, and accessible move-up/move-down reordering | Drag-only ordering, hidden server rules, timer-based academic credit                                         |
@@ -652,7 +652,7 @@ quality, privacy, accessibility, or production smoke gate blocks deployment.
 The production smoke test verifies:
 
 - landing page and hashed routes load under `/syllabi-ctf/`;
-- the fictional example workflow reaches a locally calculated result;
+- a curated example workflow reaches a locally calculated result;
 - refresh preserves the route and local state;
 - CSP produces no unexpected violation;
 - no unexpected origin is contacted and no application data is transmitted;
