@@ -25,7 +25,7 @@ test("deployed pilot loads assets, routing, and browser-local storage", async ({
     page.getByRole("heading", { level: 1, name: "Local data and privacy" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Home" }).click();
-  await page.getByRole("link", { name: "Choose a fictional example" }).click();
+  await page.getByRole("link", { name: "Choose an example" }).click();
   await page.getByRole("button", { name: "Use Digital Research 101" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Course and activity setup" }),

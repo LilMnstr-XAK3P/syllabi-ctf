@@ -132,12 +132,20 @@ describe("pilot release contracts", () => {
     }
   });
 
-  it("keeps fictional fixtures local and non-identifying", async () => {
+  it("keeps curated examples minimized and non-identifying", async () => {
     const fixture = await read("src/data/fixtures.ts");
     expect(fixture).toContain('origin: "fictional_fixture"');
+    expect(fixture).toContain('origin: "owner_authorized_syllabus"');
     expect(fixture).toContain("FICTIONAL DEMONSTRATION DATA");
+    expect(fixture).toContain("OWNER-AUTHORIZED SYLLABUS EXCERPTS");
     expect(fixture).not.toMatch(/https?:\/\//i);
     expect(fixture).not.toMatch(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/i);
+    expect(fixture).not.toMatch(
+      /\b(?:\+?1[-.\s]?)?(?:\(\d{3}\)|\d{3})[-.\s]\d{3}[-.\s]\d{4}\b/,
+    );
+    expect(fixture).not.toMatch(
+      /\bOffice(?:\s+(?:Location|Room))?\s*[:#]?\s*[A-Z]?\d{3,5}\b/i,
+    );
   });
 
   it("uses a restrictive static-only Content Security Policy", async () => {

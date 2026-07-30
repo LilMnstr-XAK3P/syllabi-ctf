@@ -173,7 +173,7 @@ export function PilotProvider({
   const requireEnvelope = (
     current: PilotEnvelope | undefined,
   ): PilotEnvelope => {
-    if (!current) throw new Error("Choose a fictional example first.");
+    if (!current) throw new Error("Choose an example first.");
     return current;
   };
 

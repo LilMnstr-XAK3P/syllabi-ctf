@@ -533,8 +533,8 @@ export function ChallengePlayRoute() {
       ) : phase === "exhausted" ? (
         <Notice tone="warning">
           <strong>Mastery retry used.</strong> This challenge remains
-          incomplete. Review the cited fictional source before returning to the
-          mission list.
+          incomplete. Review the cited source before returning to the mission
+          list.
         </Notice>
       ) : (
         <form onSubmit={submit}>
@@ -722,8 +722,7 @@ export function PrintRoute() {
         <div>
           <dt>Mission summary</dt>
           <dd>
-            {mastered} of {snapshot.challenges.length} fictional missions
-            mastered.
+            {mastered} of {snapshot.challenges.length} missions mastered.
           </dd>
         </div>
       </dl>

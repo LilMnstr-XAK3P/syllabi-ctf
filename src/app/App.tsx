@@ -24,14 +24,15 @@ function LandingRoute() {
   return (
     <main id="main" className="page landing">
       <p className="eyebrow">
-        Functional faculty evaluation · fictional content only
+        Functional faculty evaluation · curated demonstration content
       </p>
       <RouteHeading>
         Turn syllabus orientation into an accessible source quest
       </RouteHeading>
       <p className="lede">
-        Customize a fictional activity, check its grounding, freeze a local
-        preview, and experience it as a student—entirely in this browser.
+        Customize a fictional or owner-authorized activity, check its grounding,
+        freeze a local preview, and experience it as a student—entirely in this
+        browser.
       </p>
       <Notice tone="warning">{PILOT_NOTICE}</Notice>
       <section className="trust-grid" aria-labelledby="know-heading">
@@ -58,9 +59,7 @@ function LandingRoute() {
       </section>
       <div className="actions">
         <Link className="button" to="/examples">
-          {envelope
-            ? "Start another fictional example"
-            : "Choose a fictional example"}
+          {envelope ? "Start another example" : "Choose an example"}
         </Link>
         {envelope && (
           <Link className="button secondary" to="/workspace">
@@ -91,15 +90,22 @@ function ExamplesRoute() {
   const [working, setWorking] = useState(false);
   return (
     <main id="main" className="page">
-      <RouteHeading>Choose a fictional example</RouteHeading>
+      <RouteHeading>Choose an example</RouteHeading>
       <p>
-        Each example is marked fictional and contains all five pilot challenge
-        types. Starting one creates an editable copy in this browser.
+        Each example identifies its source and contains all five pilot challenge
+        types. Owner-authorized examples include minimized excerpts from the
+        instructor's Spring 2026 syllabi. Starting one creates an editable copy
+        in this browser.
       </p>
+      <Notice>
+        Source review found several conflicting year, date, and policy
+        statements in the original syllabi. Those disputed facts are excluded
+        from scored missions until the instructor resolves them.
+      </Notice>
       <div className="card-grid">
         {fixtures.map((fixture) => (
           <article className="card" key={fixture.id}>
-            <p className="fixture-marker">FICTIONAL DEMONSTRATION DATA</p>
+            <p className="fixture-marker">{fixture.workspace.marker}</p>
             <h2>{fixture.name}</h2>
             <p>{fixture.summary}</p>
             <p>
@@ -112,7 +118,7 @@ function ExamplesRoute() {
                 if (
                   envelope &&
                   !window.confirm(
-                    "Replace the current workspace, frozen preview, and attempt with this fictional example?",
+                    "Replace the current workspace, frozen preview, and attempt with this example?",
                   )
                 )
                   return;
@@ -139,9 +145,10 @@ function PrivacyRoute() {
       <Notice tone="warning">{PILOT_NOTICE}</Notice>
       <h2>What is stored</h2>
       <p>
-        One versioned IndexedDB record stores the selected fictional workspace,
-        edits, frozen preview, current attempt, handle, and display preferences
-        in this browser profile.
+        One versioned IndexedDB record stores the selected demonstration
+        workspace, edits, frozen preview, current attempt, handle, and display
+        preferences in this browser profile. Owner-authorized syllabus excerpts
+        are also part of the public static application bundle.
       </p>
       <h2>Who can access it</h2>
       <p>
@@ -173,7 +180,8 @@ function LimitationsRoute() {
       <p>
         This responsive browser-only pilot evaluates the course setup,
         source-grounding, authoring, readiness, student gameplay, and print
-        experience using fictional data.
+        experience using fictional and owner-authorized, minimized syllabus
+        excerpts.
       </p>
       <h2>Not included</h2>
       <ul>
@@ -298,8 +306,8 @@ export function App() {
       </Routes>
       <footer>
         <p>
-          Syllabus Scavenger Hunt · Browser-local pilot · Fictional
-          demonstration data
+          Syllabus Scavenger Hunt · Browser-local pilot · Curated demonstration
+          data
         </p>
         <nav aria-label="Footer">
           <Link to="/privacy">Local data</Link>

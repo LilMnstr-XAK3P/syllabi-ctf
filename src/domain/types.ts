@@ -21,7 +21,7 @@ export type Source = {
   excerpt: string;
   reviewed: boolean;
   conflict: boolean;
-  origin: "fictional_fixture";
+  origin: "fictional_fixture" | "owner_authorized_syllabus";
 };
 
 export type Hint = { id: string; text: string; cost: number };
@@ -60,7 +60,7 @@ export type Course = {
 };
 
 export type PilotWorkspace = {
-  marker: "FICTIONAL DEMONSTRATION DATA";
+  marker: "FICTIONAL DEMONSTRATION DATA" | "OWNER-AUTHORIZED SYLLABUS EXCERPTS";
   fixtureSchemaVersion: 1;
   course: Course;
   sources: Source[];

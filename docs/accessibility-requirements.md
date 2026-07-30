@@ -12,9 +12,9 @@ Learning-design framework: CAST Universal Design for Learning (UDL) Guidelines
 This document governs two distinct releases:
 
 1. **Pilot:** a registration-free, browser-only GitHub Pages application with
-   fictional content, real local authoring/gameplay behavior, browser-local
-   persistence, browser-calculated results, and a printable demonstration
-   summary.
+   fictional and owner-authorized minimized content, real local
+   authoring/gameplay behavior, browser-local persistence, browser-calculated
+   results, and a printable demonstration summary.
 2. **Future app:** the authenticated, server-backed, multi-instructor
    application with private storage, student access, authoritative scoring,
    report generation, and report verification.

@@ -97,6 +97,23 @@ approved merely because it appears as a recommendation.
   does not by itself prove faculty employment; school information and an
   approval policy remain necessary.
 
+### DEC-011 — Owner-authorized syllabus examples in the public pilot
+
+- **Status:** Approved
+- **Decision:** The public pilot may include minimized excerpts from the product
+  owner's CSEC 281, CIT 173, CSCO 230B, and CIT 217 Spring 2026 syllabi as
+  clearly marked owner-authorized examples.
+- **Authorization:** On July 30, 2026, the product owner confirmed that these
+  syllabi are theirs and authorized sharing their information for accuracy and
+  functionality evaluation.
+- **Safeguards:** Do not publish the source PDFs. Exclude instructor email,
+  phone, office location, and other unnecessary contact details. Do not include
+  student data. Disputed or internally contradictory source statements are not
+  used as scored answers until the instructor resolves them.
+- **Consequence:** Selected excerpts and answer rules are public static
+  application assets delivered by GitHub Pages. Local edits and activity data
+  remain browser-only.
+
 ## Pending product-owner decisions
 
 ### DEC-P01 — Browser-local syllabus content in the public pilot

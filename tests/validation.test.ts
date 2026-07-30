@@ -9,6 +9,14 @@ describe("readiness", () => {
     expect(checkReadiness(workspace)).toEqual([]);
   });
 
+  it("accepts every curated example after acknowledgement", () => {
+    for (const fixture of fixtures) {
+      const workspace = workspaceFromFixture(fixture.id);
+      workspace.acknowledgedLocalLimitations = true;
+      expect(checkReadiness(workspace), fixture.id).toEqual([]);
+    }
+  });
+
   it("links blockers to a real correction route", () => {
     const workspace = workspaceFromFixture(fixtures[0]!.id);
     workspace.acknowledgedLocalLimitations = true;

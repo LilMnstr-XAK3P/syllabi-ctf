@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { usePilot } from "./app/pilot-context";
 
 export const PILOT_NOTICE =
-  "This public pilot stores its data only in this browser. It has no accounts, private server storage, authoritative scoring, or verified completion reports. Do not enter student information or confidential syllabus content.";
+  "This public pilot stores edits and activity data only in this browser. It has no accounts, private server storage, authoritative scoring, or verified completion reports. Owner-authorized syllabus excerpts in the example library are public. Do not enter student information or other confidential content.";
 
 let hasRenderedInitialRoute = false;
 

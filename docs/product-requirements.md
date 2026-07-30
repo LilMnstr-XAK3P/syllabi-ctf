@@ -252,7 +252,10 @@ errors, recovery, and sufficient contrast.
   answer normalization, scoring, resume, handles, access codes, leaderboard
   privacy/ranking, PDFs, verification, QR access, exports, retention, malicious
   inputs, rate limits, keyboard use, contrast, and responsive layout.
-- Use fictional development and test data only.
+- Use fictional development and automated-test data only. Public demonstration
+  examples may also use minimized syllabus excerpts when the product owner owns
+  or controls the material, explicitly authorizes publication, and a privacy
+  review removes unnecessary contact or personal information.
 - A feature is not complete until its full vertical path works and is verified.
 
 ## 10. Confirmed product-owner decisions
@@ -267,6 +270,9 @@ errors, recovery, and sufficient contrast.
    disabled.
 6. Required-challenge completion and instructor-configurable passing percentage
    are separate.
+7. The public pilot may include minimized excerpts from the product owner's
+   Spring 2026 syllabi as clearly marked, owner-authorized examples. The source
+   PDFs themselves are not published by the pilot.
 
 Browser-local syllabus paste, future faculty-status verification,
 responsive-web versus separate native delivery, and the leaderboard default

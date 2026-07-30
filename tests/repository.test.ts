@@ -36,6 +36,16 @@ describe("IndexedDB pilot repository", () => {
     repository.close();
   });
 
+  it("accepts owner-authorized source provenance and marker values", () => {
+    const actual = fixtures.find(
+      (fixture) => fixture.kind === "owner-authorized",
+    )!;
+    const value = envelope();
+    value.fixtureId = actual.id;
+    value.workspace = workspaceFromFixture(actual.id);
+    expect(parseEnvelope(value)).toEqual(value);
+  });
+
   it("refuses stale writes and clears the canonical record", async () => {
     const repository = new IndexedDbPilotRepository();
     await repository.save(envelope(), 0);

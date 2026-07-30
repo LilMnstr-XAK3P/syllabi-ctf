@@ -24,9 +24,13 @@ remain governing criteria for the authenticated application.
 
 ### Functional faculty-evaluator workflow
 
-- A faculty evaluator can select a fictional example, customize supported
-  course/game fields, review grounded challenges, add/edit/delete/reorder the
-  challenge types included in the pilot, and resolve validation errors.
+- A faculty evaluator can select a fictional or clearly marked
+  owner-authorized example, customize supported course/game fields, review
+  grounded challenges, add/edit/delete/reorder the challenge types included in
+  the pilot, and resolve validation errors.
+- Owner-authorized examples expose only minimized excerpts and omit the source
+  PDF, unnecessary instructor contact details, and contradictory facts from
+  scored answers.
 - All edits are real, persist in the current browser when promised, and can be
   cleared through an accessible confirmation flow.
 - A preview snapshot does not silently change while a student-preview attempt
